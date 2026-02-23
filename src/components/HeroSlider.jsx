@@ -87,6 +87,7 @@ const HeroSlider = ({ onOpenBooking }) => {
 
   return (
     <div 
+      id="home"
       className="relative w-full h-[85vh] min-h-[600px] overflow-hidden bg-pottery-charcoal group outline-none"
       role="region"
       aria-label="Hero Image Slider"

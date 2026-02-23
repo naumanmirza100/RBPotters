@@ -26,7 +26,11 @@ const Header = ({ onOpenBooking }) => {
   const handleNavigation = (link) => {
     setIsMobileMenuOpen(false);
     
-    if (link.path) {
+    if (link.id === 'home') {
+      // Special case for Home: always navigate to root
+      navigate('/');
+      window.scrollTo(0, 0);
+    } else if (link.path) {
       // Direct route navigation
       navigate(link.path);
       window.scrollTo(0, 0);
