@@ -1,0 +1,108 @@
+@import './typography.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Article Typography & Layout Styles */
+@layer components {
+  .article-content {
+    @apply text-[#1F2937] leading-relaxed;
+  }
+
+  .article-content h2 {
+    @apply font-heading-main font-bold text-2xl md:text-3xl text-[#7C3AED] mt-12 mb-6 scroll-mt-32;
+  }
+
+  .article-content h3 {
+    @apply font-heading-sub font-semibold text-xl md:text-2xl text-[#4B5563] mt-8 mb-4 scroll-mt-32;
+  }
+
+  .article-content p {
+    @apply font-body text-lg text-slate-700 mb-6 leading-[1.8];
+  }
+
+  .article-content ul, .article-content ol {
+    @apply mb-6 ml-6;
+  }
+  
+  .article-content ul {
+    @apply list-disc marker:text-[#7C3AED];
+  }
+
+  .article-content ol {
+    @apply list-decimal marker:text-[#7C3AED] marker:font-bold;
+  }
+
+  .article-content li {
+    @apply pl-2 mb-2 font-body text-lg text-slate-700 leading-relaxed;
+  }
+
+  /* Custom Print Styles */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    
+    .article-content {
+      font-size: 12pt;
+      color: black;
+    }
+
+    .article-container {
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    a[href]:after {
+      content: " (" attr(href) ")";
+      font-size: 0.8em;
+      color: #666;
+    }
+  }
+}
+
+/* Specific Component Styles */
+.callout-box {
+  @apply rounded-r-lg border-l-4 p-6 my-8 transition-all duration-300 hover:shadow-md;
+}
+
+.article-table-container {
+  @apply w-full overflow-hidden rounded-lg shadow-sm border border-purple-100 my-8 bg-white;
+}
+
+.article-table {
+  @apply w-full text-left border-collapse;
+}
+
+.article-table th {
+  @apply px-6 py-4 text-sm font-bold uppercase tracking-wider whitespace-nowrap bg-[#7C3AED] text-white;
+}
+
+.article-table td {
+  @apply px-6 py-4 text-sm font-body text-slate-700 border-b border-purple-50;
+}
+
+.article-table tr:nth-child(even) {
+  @apply bg-[#F3E8FF]/30;
+}
+
+.article-table tr:hover {
+  @apply bg-[#EDE9FE]/50 transition-colors;
+}
+
+.pull-quote {
+  @apply border-l-4 border-[#7C3AED] pl-6 py-2 my-10 italic text-2xl font-heading-main text-slate-700 bg-gradient-to-r from-[#F3E8FF]/50 to-transparent rounded-r-lg;
+}
+
+.breadcrumb-link {
+  @apply text-slate-500 hover:text-[#7C3AED] transition-colors text-sm font-medium;
+}
+
+.progress-bar-container {
+  @apply fixed top-0 left-0 w-full h-1 z-[60] bg-transparent;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-[#7C3AED] origin-left;
+}

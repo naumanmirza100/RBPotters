@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Exclusive Purple Palette */
+  --purple-primary: #7C3AED;   /* Vibrant Purple */
+  --purple-dark: #5B21B6;      /* Deep Purple */
+  --purple-darker: #4C1D95;    /* Darker Deep Purple */
+  --purple-light: #A78BFA;     /* Soft Purple */
+  --purple-bg-light: #EDE9FE;  /* Very Light Purple Background */
+  --purple-bg-subtle: #F3E8FF; /* Subtle Purple Background */
+  --purple-white: #FFFFFF;
+  
+  /* Neutral Tones */
+  --text-dark: #1F2937;        /* Gray 900 */
+  --text-muted: #4B5563;       /* Gray 600 */
+  --text-light: #9CA3AF;       /* Gray 400 */
+
+  /* Gradients */
+  --gradient-purple-main: linear-gradient(135deg, var(--purple-primary) 0%, var(--purple-dark) 100%);
+  --gradient-purple-soft: linear-gradient(135deg, var(--purple-bg-light) 0%, var(--purple-bg-subtle) 100%);
+  --gradient-purple-glow: radial-gradient(circle at center, rgba(124, 58, 237, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Spacing */
+  --section-spacing: 5rem;
+  --container-padding: 1.5rem;
+
+  /* Shadows */
+  --shadow-purple-sm: 0 4px 6px -1px rgba(124, 58, 237, 0.1), 0 2px 4px -1px rgba(124, 58, 237, 0.06);
+  --shadow-purple-md: 0 10px 15px -3px rgba(124, 58, 237, 0.1), 0 4px 6px -2px rgba(124, 58, 237, 0.05);
+  --shadow-purple-lg: 0 20px 25px -5px rgba(124, 58, 237, 0.1), 0 10px 10px -5px rgba(124, 58, 237, 0.04);
+  --shadow-purple-glow: 0 0 20px rgba(124, 58, 237, 0.3);
+
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Base Styles */
+.purple-theme {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background-color: var(--purple-white);
+  overflow-x: hidden;
+}
+
+.purple-theme h1, 
+.purple-theme h2, 
+.purple-theme h3, 
+.purple-theme h4, 
+.purple-theme h5, 
+.purple-theme h6 {
+  font-family: var(--font-heading);
+  color: var(--text-dark);
+}
+
+/* Utility Classes */
+.text-purple-gradient {
+  background: var(--gradient-purple-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-purple-gradient {
+  background: var(--gradient-purple-main);
+}
+
+.bg-purple-soft {
+  background: var(--gradient-purple-soft);
+}
+
+.shadow-purple-hover:hover {
+  box-shadow: var(--shadow-purple-lg);
+  transform: translateY(-4px);
+}
+
+/* Specific Component Styles */
+.purple-card {
+  background: white;
+  border-radius: 1rem;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  transition: var(--transition-smooth);
+}
+
+.purple-card:hover {
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: var(--shadow-purple-md);
+}
+
+.purple-btn {
+  background: var(--purple-primary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  border: 2px solid transparent;
+}
+
+.purple-btn:hover {
+  background: var(--purple-dark);
+  box-shadow: var(--shadow-purple-glow);
+  transform: translateY(-2px);
+}
+
+.purple-btn-outline {
+  background: transparent;
+  color: var(--purple-primary);
+  border: 2px solid var(--purple-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.purple-btn-outline:hover {
+  background: var(--purple-bg-light);
+  color: var(--purple-dark);
+}
+
+/* Image Frames */
+.purple-frame {
+  position: relative;
+}
+
+.purple-frame::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: -20px;
+  bottom: -20px;
+  border: 2px solid var(--purple-primary);
+  border-radius: 1rem;
+  z-index: 0;
+  opacity: 0.5;
+  transition: var(--transition-smooth);
+}
+
+.purple-frame:hover::before {
+  top: 10px;
+  left: 10px;
+  right: -10px;
+  bottom: -10px;
+  opacity: 1;
+  border-color: var(--purple-dark);
+}
+
+.purple-frame img {
+  position: relative;
+  z-index: 1;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-purple-md);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  :root {
+    --section-spacing: 3rem;
+  }
+}

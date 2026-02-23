@@ -1,0 +1,77 @@
+:root {
+  /* Primary Amber Palette */
+  --pottery-amber-light: #E8B86B;
+  --pottery-amber-DEFAULT: #D4A574;
+  --pottery-amber-dark: #B8860B;
+
+  /* Secondary Stone Palette */
+  --pottery-stone-light: #A89968;
+  --pottery-stone-DEFAULT: #9B8B7E;
+  --pottery-stone-dark: #8B7D6B;
+
+  /* Accent Terracotta Palette */
+  --pottery-terracotta-light: #CD5C5C;
+  --pottery-terracotta-DEFAULT: #D2691E;
+  --pottery-terracotta-dark: #C85A54;
+
+  /* Neutrals */
+  --pottery-charcoal: #2C2C2C;
+  --pottery-charcoal-light: #3D3D3D;
+  --pottery-charcoal-lighter: #4A4A4A;
+  
+  --pottery-cream: #FAF8F3;
+  --pottery-cream-light: #FFFEF9;
+  --pottery-cream-dark: #F5F1E8;
+
+  /* Spacing Scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pottery-cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pottery-stone-DEFAULT);
+  border: 3px solid var(--pottery-cream-dark);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pottery-amber-dark);
+}
+
+/* Global Selection */
+::selection {
+  background-color: var(--pottery-amber-light);
+  color: var(--pottery-charcoal);
+}
+
+/* Utilities */
+.pottery-shadow {
+  box-shadow: 0 4px 20px -2px rgba(44, 44, 44, 0.1);
+}
+
+.pottery-shadow-hover {
+  box-shadow: 0 10px 40px -4px rgba(44, 44, 44, 0.15);
+}
+
+.pottery-gradient-overlay {
+  background: linear-gradient(to top, rgba(44,44,44,0.8) 0%, rgba(44,44,44,0) 100%);
+}
+
+.pottery-texture-bg {
+  background-color: var(--pottery-cream);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
